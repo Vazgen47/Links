@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vazgen Mkheyan | Mkheyan Engineering</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #030406;
+            --card-bg: rgba(255, 255, 255, .03);
+            --card-border: rgba(255, 255, 255, .08);
+            --text: #fff;
+            --dim: #94a3b8;
+            --accent: #6366f1;
+            --grad: linear-gradient(135deg, #6366f1, #a855f7);
+            --glow: rgba(99, 102, 241, .2);
+            --shadow: 0 15px 40px rgba(0, 0, 0, .6);
+            --emerald: #10b981;
+        }
+
+        [data-theme="light"] {
+            --bg: #f8fafc;
+            --card-bg: rgba(255, 255, 255, 0.8);
+            --card-border: rgba(0, 0, 0, .05);
+            --text: #0f172a;
+            --dim: #64748b;
+            --glow: rgba(79, 70, 229, .1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            transition: background 0.4s, color 0.4s;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+            overflow-x: hidden;
+        }
+
+        /* ===== Custom Loader ===== */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+
+        .loader-box span {
+            font-weight: 800;
+            font-size: 1.8rem;
+            background: var(--grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; transform: scale(0.98); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        /* ===== BG Glow ===== */
+        #cursor-glow {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--glow), transparent 75%);
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+            transition: opacity 0.5s;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+            z-index: 1;
+        }
+
+        .header-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .lang-switcher {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            padding: 4px;
+            border-radius: 14px;
+            display: flex;
+            backdrop-filter: blur(10px);
+        }
+
+        .lang-btn {
+            background: none;
+            border: none;
+            color: var(--dim);
+            padding: 6px 12px;
+            font-size: .75rem;
+            font-weight: 800;
+            cursor: pointer;
+            border-radius: 10px;
+        }
+
+        .lang-btn.active {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .theme-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            width: 42px;
+            height: 42px;
+            border-radius: 14px;
+            cursor: pointer;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+        }
+
+        /* ===== Profile Section ===== */
+        .profile {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .avatar-wrap {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 25px;
+            position: relative;
+        }
+
+        .avatar-wrap::after {
+            content: "";
+            position: absolute;
+            inset: -8px;
+            background: var(--grad);
+            filter: blur(15px);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            animation: morph 6s infinite alternate;
+            opacity: 0.4;
+        }
+
+        .avatar {
+            width: 100%;
+            height: 100%;
+            background: var(--bg);
+            border-radius: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: var(--accent);
+            position: relative;
+            z-index: 2;
+            border: 2px solid var(--card-border);
+            box-shadow: var(--shadow);
+        }
+
+        @keyframes morph {
+            0% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+            100% { border-radius: 50% 50% 20% 80% / 25% 80% 20% 75%; }
+        }
+
+        .profile h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 6px;
+        }
+
+        .profile p {
+            font-size: .8rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            background: var(--grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+        }
+
+        /* ===== Links Style ===== */
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .link {
+            display: flex;
+            align-items: center;
+            padding: 16px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            text-decoration: none;
+            color: var(--text);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .link.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .link:hover {
+            transform: scale(1.02) translateY(-2px);
+            background: rgba(255, 255, 255, 0.07);
+            border-color: var(--accent);
+        }
+
+        .icon {
+            width: 46px;
+            height: 46px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 16px;
+            color: var(--accent);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .content span {
+            font-weight: 700;
+            font-size: .95rem;
+            display: block;
+        }
+
+        .content small {
+            color: var(--dim);
+            font-size: .75rem;
+        }
+
+        /* Special Portfolio Style */
+        .portfolio-link {
+            background: linear-gradient(90deg, rgba(16, 185, 129, 0.1), rgba(99, 102, 241, 0.05));
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .portfolio-link .icon {
+            background: var(--emerald);
+            color: #fff;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            margin-left: 6px;
+            box-shadow: 0 0 12px #10b981;
+            animation: blink 1.2s infinite;
+        }
+
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+        footer {
+            margin-top: 60px;
+            text-align: center;
+            font-size: .7rem;
+            color: var(--dim);
+            font-weight: 600;
+            letter-spacing: 1px;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+
+<div id="loader">
+    <div class="loader-box"><span>Mkheyan Engineering</span></div>
+</div>
+
+<div id="cursor-glow"></div>
+
+<div class="container">
+    <div class="header-nav">
+        <div class="lang-switcher">
+            <button class="lang-btn active" onclick="setLang('am', this)">AM</button>
+            <button class="lang-btn" onclick="setLang('ru', this)">RU</button>
+            <button class="lang-btn" onclick="setLang('en', this)">EN</button>
+        </div>
+        <button class="theme-btn" onclick="toggleTheme()">
+            <i id="themeIcon" class="fas fa-moon"></i>
+        </button>
+    </div>
+
+    <div class="profile">
+        
+        <h1>Vazgen Mkheyan</h1>
+        <p data-key="brand">Mkheyan Engineering</p>
+    </div>
+
+    <div class="links">
+        <a href="https://mkheyan-vazgen-portfolio.vercel.app" target="_blank" class="link portfolio-link">
+            <div class="icon"><i class="fas fa-rocket"></i></div>
+            <div class="content">
+                <span>Portfolio <span class="status-dot"></span></span>
+                <small data-key="port_sub">Տեսնել բոլոր նախագծերը</small>
+            </div>
+        </a>
+
+        <a href="tel:077430886" class="link">
+            <div class="icon"><i class="fas fa-phone"></i></div>
+            <div class="content"><span>077 430 886</span><small data-key="phone">Հեռախոս</small></div>
+        </a>
+ <a href="tel:099430886" class="link">
+            <div class="icon"><i class="fas fa-phone"></i></div>
+            <div class="content"><span>099 430 886</span><small data-key="phone">Հեռախոս</small></div>
+        </a>
+
+
+        <a href="https://www.instagram.com/mkheyan_engineering/" target="_blank" class="link">
+            <div class="icon"><i class="fab fa-instagram"></i></div>
+            <div class="content"><span>Instagram</span><small data-key="ig_sub">Հետևեք ինձ</small></div>
+        </a>
+
+        <a href="https://www.linkedin.com/in/vazgenmkheyan/" target="_blank" class="link">
+            <div class="icon"><i class="fab fa-linkedin-in"></i></div>
+            <div class="content"><span>LinkedIn</span><small data-key="li_sub">Մասնագիտական ցանց</small></div>
+        </a>
+
+        <a href="https://github.com/vazgen47" target="_blank" class="link">
+            <div class="icon"><i class="fab fa-github"></i></div>
+            <div class="content"><span>GitHub</span><small data-key="gh_sub">Ծրագրային պորտֆոլիո</small></div>
+        </a>
+
+        <a href="https://www.tiktok.com/@mkheyan_engineering" target="_blank" class="link">
+            <div class="icon"><i class="fab fa-tiktok"></i></div>
+            <div class="content"><span>TikTok</span><small data-key="tt_sub">Տեխնոլոգիական հոլովակներ</small></div>
+        </a>
+
+        <a href="https://t.me/MkheyanEngineering" target="_blank" class="link">
+            <div class="icon"><i class="fab fa-telegram-plane"></i></div>
+            <div class="content"><span>Telegram Channel</span><small data-key="tg_sub">Ինժեներական բլոգ</small></div>
+        </a>
+
+        <a href="https://t.me/Mkheyan_Engineering_bot" target="_blank" class="link">
+            <div class="icon"><i class="fas fa-robot"></i></div>
+            <div class="content"><span>Engineering Bot</span><small data-key="bot_sub">AI օգնական</small></div>
+        </a>
+    </div>
+
+    <footer>&copy; <span id="year"></span> MKHEYAN ENGINEERING</footer>
+</div>
+
+<script>
+    const translations = {
+        am: { brand: "Mkheyan Engineering", phone: "Հեռախոս", ig_sub: "Հետևեք ինձ", tt_sub: "Տեխնոլոգիական հոլովակներ", gh_sub: "Ծրագրային պորտֆոլիո", tg_sub: "Ինժեներական բլոգ", bot_sub: "AI օգնական", port_sub: "Տեսնել բոլոր նախագծերը" },
+        ru: { brand: "Mkheyan Engineering", phone: "Телефон", ig_sub: "Подписывайтесь", tt_sub: "Техно видео", gh_sub: "Портфолио кода", tg_sub: "Инженерный блог", bot_sub: "AI ассистент", port_sub: "Все проекты" },
+        en: { brand: "Mkheyan Engineering", phone: "Phone", ig_sub: "Follow me", tt_sub: "Tech videos", gh_sub: "Code portfolio", tg_sub: "Engineering blog", bot_sub: "AI assistant", port_sub: "View all projects" }
+    };
+
+    function setLang(lang, btn) {
+        document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('[data-key]').forEach(el => {
+            el.innerText = translations[lang][el.getAttribute('data-key')];
+        });
+    }
+
+    window.addEventListener("load", () => {
+        setTimeout(() => {
+            const loader = document.getElementById("loader");
+            loader.style.opacity = "0";
+            setTimeout(() => loader.style.display = "none", 500);
+            
+            document.querySelectorAll(".link").forEach((link, i) => {
+                setTimeout(() => link.classList.add("show"), i * 100);
+            });
+        }, 1000);
+    });
+
+    const glow = document.getElementById("cursor-glow");
+    document.addEventListener("mousemove", e => {
+        glow.style.left = e.clientX + "px";
+        glow.style.top = e.clientY + "px";
+    });
+
+    function toggleTheme() {
+        const body = document.body;
+        const isLight = body.getAttribute("data-theme") === "light";
+        body.setAttribute("data-theme", isLight ? "dark" : "light");
+        document.getElementById("themeIcon").className = isLight ? "fas fa-moon" : "fas fa-sun";
+    }
+
+    document.getElementById("year").innerText = new Date().getFullYear();
+</script>
+
+</body>
+</html>
